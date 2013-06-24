@@ -1,0 +1,1 @@
+Here we will take time to explain the V in the MVC. The view is primarily a result of the ZView class.
