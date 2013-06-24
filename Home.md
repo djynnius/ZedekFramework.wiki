@@ -1,0 +1,1 @@
+Welcome to the Zedek2.0 wiki!
