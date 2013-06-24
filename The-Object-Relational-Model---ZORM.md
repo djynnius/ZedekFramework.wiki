@@ -1,0 +1,1 @@
+Zedek 2.0 includes an object relational model (ORM) called ZORM. This is a product of the ZORM class
