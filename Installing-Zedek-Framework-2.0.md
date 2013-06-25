@@ -6,27 +6,26 @@
 
 ## .htaccess contents
 
-`    RewriteEngine On
-    RewriteCond %{REQUEST_URI} !/public/.*$ 
-    RewriteCond %{REQUEST_URI} !/favicon\.ico$
-    RewriteRule ^(.*)$ router.php
+`RewriteEngine On
+RewriteCond %{REQUEST_URI} !/public/.*$ 
+RewriteCond %{REQUEST_URI} !/favicon\.ico$
+RewriteRule ^(.*)$ router.php
 `
 *Ensure you have mod_rewrite enabled and properly configured
 
 
 ## router.php contents 
 
-`    <?php
-      require_once "/path/to/zedek/anchor.php";
-    ?>
+`<?php
+  require_once "/path/to/zedek/anchor.php";
+?>
  `   
 and you are about done with the web parts.
 
 on a windows machine it would look more like:
-`
-    <?php
-        require_once "drive:\\path\\to\\anchor.php";
-    ?>
+`<?php
+  require_once "drive:\\path\\to\\anchor.php";
+?>
 `
 
 ## anchor.php 
