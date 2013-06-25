@@ -103,3 +103,35 @@ and when we view the url once more in the browser we should see: Zedek Framework
 ===Rendering loops ===
 
 The loop rendering engine was designed with database read arrays in mind,these are usually multi dimensional arrays with keys in the lowest level. Lets illustrate this.
+
+If we have a database table with student entries fro a school with columns - id, name, parent, class, teacher we may pull all required entries out with a query such as:
+
+  SELECT * FROM students;
+
+the result may then be captured in array which will be called $students (or what ever variable name). Next we pass that array into our templating array:
+
+  <?php
+    CControler extends ZControler {
+      $students = .... //however we pull the array from the database
+      $array = array(
+        'application'=>"Zedek Framework 2.0", 
+        'school'=>$students, //the key can have whatever name we choose
+      );
+      function method bar(){
+        echo $this->template()->render();
+      }
+    }
+  ?>
+
+In the view file we would then enter code which loops with syntax {%for item in list : <markup /> endfor%}. Note that item may be arbitrary but the list has to correspond to the key assigned to the array we are looping through. 
+
+In the markup also we may reference row cell values by using corresponding column names such as item.column_name.
+
+The example below will make these clearer. Within the bar.html enter the following code:
+
+  <ul>
+  {%for student in school: 
+    <li>student.name is the child of student.parent and belongs to class student.class. His teacher is student.teacher</li>
+  endfor%}
+  </ul>
+
