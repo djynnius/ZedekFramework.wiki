@@ -33,5 +33,3 @@ Within the anchor file online 6 set the root constant to the path leading to the
   const zroot="/path/to/zedek/";
 
 Once done you should see your app on your website with a successful install message.
-
-  require_once "/path/to/zedek/anchor.php"
