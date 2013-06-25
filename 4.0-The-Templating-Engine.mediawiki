@@ -75,7 +75,7 @@ when we return to the browser we still get a blank page till we echo the rendere
     }
   ?>
 
-==Create the view file and render ==
+===Create the view file and render ===
 
 Next we create a bar.html file in the view folder:
 
@@ -103,6 +103,3 @@ and when we view the url once more in the browser we should see: Zedek Framework
 ===Rendering loops ===
 
 The loop rendering engine was designed with database read arrays in mind,these are usually multi dimensional arrays with keys in the lowest level. Lets illustrate this.
-
-
-
