@@ -9,7 +9,7 @@ The engines/ folder contains all the mapping directories such that for the examp
 
   /zedek/engines/controller
 
-This contains a controleer.php file which has a single class in it named CControler which in turn extends the abstract class ZControler within the /core/controler.php file. the methods of this class are mapped to the url.
+This contains a controler.php file which has a single class in it named CControler which in turn extends the abstract class ZControler within the /core/controler.php file. the methods of this class are mapped to the url.
 
 within the controller folder is a view folder which housed html files:
 
@@ -135,3 +135,8 @@ The example below will make these clearer. Within the bar.html enter the followi
   endfor%}
   </ul>
 
+This will loop through and return all corresponding database entries.
+
+===Purpose===
+
+The purpose of the looping tempate is to reduce markup within the controller whose main purpose is url mapping.
