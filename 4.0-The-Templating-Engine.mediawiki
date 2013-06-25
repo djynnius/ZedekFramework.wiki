@@ -131,7 +131,7 @@ The example below will make these clearer. Within the bar.html enter the followi
 
   <ul>
   {%for student in school: 
-    <li>student.name is the child of student.parent and belongs to class student.class. His teacher is student.teacher</li>
+    <li>student.name belongs to class student.class. His teacher is student.teacher</li>
   endfor%}
   </ul>
 
