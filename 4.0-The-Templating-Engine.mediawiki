@@ -89,7 +89,7 @@ next we pass an array into the ZView object:
         'application'=>"Zedek Framework 2.0", 
       );
       function method bar(){
-        echo $this->template()->render();
+        echo $this->template($array)->render();
       }
     }
   ?>
@@ -118,7 +118,7 @@ the result may then be captured in array which will be called $students (or what
         'school'=>$students, //the key can have whatever name we choose
       );
       function method bar(){
-        echo $this->template()->render();
+        echo $this->template($array)->render();
       }
     }
   ?>
@@ -140,3 +140,22 @@ This will loop through and return all corresponding database entries.
 ===Purpose===
 
 The purpose of the looping tempate is to reduce markup within the controller whose main purpose is url mapping.
+
+===Custom views===
+The template rendering does not always have to map to the method name. For example where you have conditions   for rendering views. In this case you may pass the name of the custom view and have it returned instead of the methodName.html.
+
+Using the same example above the code would be:
+
+  <?php
+    CControler extends ZControler {
+      function method bar(){
+        echo $this->template('custom')->render();
+      }
+    }
+  ?>
+
+for this to work right you have to create the corresponding custom view to be rendered which in this case will be:
+
+  /zedek/engines/foo/view/custom.html
+
+When this is done the custom.html will take precedence over the bar.html file when accessing the url from the browser.
