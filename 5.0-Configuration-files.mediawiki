@@ -1,0 +1,9 @@
+===General Configuration===
+config.json
+
+===Database Configuration===
+
+db.json
+
+
+===User Configuration===
