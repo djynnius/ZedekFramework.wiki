@@ -1,3 +1,0 @@
-Internal Libraries
-
-External Libraries
