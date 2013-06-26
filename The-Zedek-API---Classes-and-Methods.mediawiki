@@ -1,0 +1,44 @@
+===Introduction===
+
+==Zedek==
+The super parent from which most other classes extend. It is an abstract class
+
+===Z===
+allows accessing special super methods ususlly as static public methods
+
+===URIMaper===
+
+url maping
+
+attributes
+
+methods
+
+
+===ZConfig===
+
+Basic configuration
+
+===ZControler===
+Super class for CControler
+
+====ZIControler====
+the interface 
+
+===ZORM===
+the ORM
+
+====ZORMTable====
+Table as an object
+
+====ZORMRow====
+Object row
+
+====ZApp====
+superclass for apps 
+
+===ZView===
+the templating engine
+
+====CControler====
+controler
