@@ -1,0 +1,16 @@
+===Theme basics===
+
+configuration
+
+
+===Theme architecture===
+
+setting the theme in the config file
+
+header.html
+footer.html
+style.css
+script.js
+
+
+===Custom themeing===
