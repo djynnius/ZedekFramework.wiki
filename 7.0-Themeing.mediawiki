@@ -1,16 +1,16 @@
-===Theme basics===
+The themes are located in the /zedek/themes folder and contain 4 files:
+#header.html
+#footer.html
+#style.css
+#script.js
 
-configuration
+The theme may be selected by setting within the config file /zedek/config/config.json
 
+    {
+        "version": "2.0", 
+        "theme": "new_theme"
+    }
 
-===Theme architecture===
+this would then require that a new theme folder with the name new_theme is created within the themes folder.
 
-setting the theme in the config file
-
-header.html
-footer.html
-style.css
-script.js
-
-
-===Custom themeing===
+Templating applies to the theme, thus allowing for place holders within the header and footer files.
