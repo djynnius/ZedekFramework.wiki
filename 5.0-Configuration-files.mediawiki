@@ -1,14 +1,14 @@
-The config files are located within the /zedek/config/ folder. The config files take the form of json. They are infact JSON files.
+The config files are located within the /zedek/config/ folder. The config files take the form of json. They are in fact JSON files.
 
 ==General Config==
 
-The config file tkes the form below
+The config file takes the form below
 
     {
         "version": "2.0"
     }
 
-new config values may be added using the ZConfig obejct:
+new config values may be added using the ZConfig object:
 
     $config = new ZConfig();
     $config->set("theme", "new_theme");
@@ -22,7 +22,7 @@ will return "new_theme".
 
 ==Database Config==
 
-This is a json file that shuld be edited directly. Unlike the general config it is not manipulated with the ZConfig object. The settings are:
+This is a json file that should be edited directly. Unlike the general config it is not manipulated with the ZConfig object. The settings are:
 
     {
         "engine": "sqlite",
@@ -43,7 +43,7 @@ This is a json file that shuld be edited directly. Unlike the general config it 
 
 #db represents database name. In the case of sqlite it is the path to the sqlite database
 
-#prefix represents any chosen prefix for dataase table names - akin to a namespace
+#prefix represents any chosen prefix for database table names - akin to a namespace
 
     {
         "engine": "mysql",
