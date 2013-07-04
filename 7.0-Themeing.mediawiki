@@ -14,3 +14,15 @@ The theme may be selected by setting within the config file /zedek/config/config
 this would then require that a new theme folder with the name new_theme is created within the themes folder.
 
 Templating applies to the theme, thus allowing for place holders within the header and footer files.
+
+====Linking style and script====
+
+Within the header you may enter the style within style tags
+
+    <style type=text/css>{{style}}</style>
+
+similarly the script file for jQuery and the custom script:
+
+    <script>{{jQuery}}</script>
+    <script>{{script}}</script>
+
