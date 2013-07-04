@@ -120,7 +120,7 @@ This will be equivalent to:
 ==Custom Queries==
 
 ZORM allows for custom querying using 3 methods: 
-#fetch($query) which takes the query as an argument which is a a select statement. This returns the result as an array. It may be used for custom and complex queryies for example:
+*fetch($query) which takes the query as an argument which is a a select statement. This returns the result as an array. It may be used for custom and complex queryies for example:
 
     SELECT 
         t.name AS fullname, 
@@ -131,6 +131,6 @@ ZORM allows for custom querying using 3 methods:
         ON a.id = t.id 
     WHERE t.id > 5;
 
-#write($query) this takes the query as an argument and executes the query without returning any values and should be used for INSERT and UPDATE queries.
+*write($query) this takes the query as an argument and executes the query without returning any values and should be used for INSERT and UPDATE queries.
 
-#delete($query) this should be used for DELETE queries and does not return any values.
+*delete($query) this should be used for DELETE queries and does not return any values.
