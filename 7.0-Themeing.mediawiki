@@ -23,6 +23,7 @@ Within the header you may enter the style within style tags
 
 similarly the script file for jQuery and the custom script:
 
-    <script>{{jQuery}}</script>
+    <script>{{jQuery2}}</script>
     <script>{{script}}</script>
 
+Currently Zedek includes JQuery1.0 branch, jQuery2.0 branch, jQueryUI, jQueryNivo (for Nivo Slider effects).
