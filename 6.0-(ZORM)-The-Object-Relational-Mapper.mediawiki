@@ -142,3 +142,4 @@ ZORM allows for custom querying using 3 methods:
 *delete($query) this should be used for DELETE queries and does not return any values.
 
     $orm->delete($query);
+
