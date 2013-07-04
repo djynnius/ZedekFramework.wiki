@@ -115,3 +115,22 @@ new values may be assigned to these attributes but these do not get written to t
 This will be equivalent to:
 
     UPDATE table_name SET name='Austin Powers' WHERE id={$row->id};
+
+
+==Custom Queries==
+
+ZORM allows for custom querying using 3 methods: 
+#fetch($query) which takes the query as an argument which is a a select statement. This returns the result as an array. It may be used for custom and complex queryies for example:
+
+    SELECT 
+        t.name AS fullname, 
+        t.address AS home_address, 
+        a.role AS current_role 
+    FROM table_name AS t 
+        JOIN another_table AS a 
+        ON a.id = t.id 
+    WHERE t.id > 5;
+
+#write($query) this takes the query as an argument and executes the query without returning any values and should be used for INSERT and UPDATE queries.
+
+#delete($query) this should be used for DELETE queries and does not return any values.
