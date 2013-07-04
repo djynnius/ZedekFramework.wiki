@@ -80,7 +80,7 @@ the row method returns a table row object (ZORMRow). It ordinarily takes one or 
 
 This will map to a row:
 
-	SELECT * FROM table_name WHERE id=12;
+    SELECT * FROM table_name WHERE id=12;
 
 or:
 
