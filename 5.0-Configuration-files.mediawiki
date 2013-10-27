@@ -19,6 +19,10 @@ The ZConfig object has 2 methods: set and get. set takes 2 arguments - key and v
 
 will return "new_theme".
 
+Other config values apart from "theme"
+# error - sets PHP display_error to "On" or "Off"
+# webUnitTest - sets simpletest web display to "On" or "Off"
+# you can create any custom settings you wish to following your defined set of rules
 
 ==Database Config==
 
