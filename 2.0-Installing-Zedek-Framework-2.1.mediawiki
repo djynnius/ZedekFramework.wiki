@@ -30,7 +30,7 @@ on a windows machine it would look more like:
   ?>
 
 ==== intializer.php ====
-Within the initializer file on line 7 set the root constant to the path leading to the zedek app ending with a trailing slash
+Within the initializer file (/zedek/initializer.php) on line 7 set the root constant to the path leading to the zedek app ending with a trailing slash
 
   const zroot="/path/to/zedek/";
   const zweb="/path/to/web/folder/";
