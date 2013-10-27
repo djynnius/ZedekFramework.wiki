@@ -1,17 +1,17 @@
 Now that you have successfully installed Zedek 2.0 your first application. But first lets explain how it works.
 
 Zedek 2.0 is built to map urls to controllers and methods in a style:
-http://mysite.com/controler/method/arguments
+http://mysite.com/class/method/arguments
 (this mapping is handled primarily by a class named URLMaper)
 
 the MVC is made literal within the engine folder. 
 
 #To create a new app called foo create a folder with the name foo within the engines folder.
-#within this create a controler file "controler.php" note the single "l" in the spelling.
-#within the controller file enter the following code
+#within this create a controler file "model.php".
+#within the model file enter the following code
 
   <?php
-    class CControler extends ZControler{
+    class CModel extends ZModel{
       function bar(){
         echo "Hello World";
       }
@@ -21,3 +21,7 @@ the MVC is made literal within the engine folder.
 4. Browse to http://mysite.com/foo/bar
 
 and you should see your hello world message!
+
+The creation of the model file has also been automated. To use this feature ensure that the /zedek/engines/ folder is writable. run the static method ZModel::create("foo") from your application. This will create the /zedek/engines/foo folder. /zedek/engines/foo/model.php and the /zedek/engines/foo/view folder.
+
+* this automated creation will create 2 classes in your model file, 1 for CModel and the other as a simpletest (PHP Unit testing) class. Simple test is discusses later.
