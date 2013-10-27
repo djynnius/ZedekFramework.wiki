@@ -45,7 +45,7 @@ This is a json file that should be edited directly. Unlike the general config it
     {
         "engine": "mysql",
         "host": "localhost",
-        "user": "databaseuser",
-        "pass": "databasepassword",
-        "db": "databasename"
+        "user": "database_user",
+        "pass": "database_password",
+        "db": "database_name"
     }
