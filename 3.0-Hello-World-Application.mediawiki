@@ -11,7 +11,7 @@ the MVC is made literal within the engine folder.
 #within the model file enter the following code
 
   <?php
-    namespace \_\_zf\_\_;
+    namespace __zf__;
     class CModel extends ZModel{
       function bar(){
         echo "Hello World";
@@ -23,7 +23,9 @@ the MVC is made literal within the engine folder.
 
 and you should see your hello world message!
 
-The creation of the model file has also been automated. To use this feature ensure that the /zedek/engines/ folder is writable. run the static method ZModel::create("foo") from your application. This will create the # /zedek/engines/foo folder 
+The creation of the model file has also been automated. To use this feature ensure that the /zedek/engines/ folder is writable. run the static method ZModel::create("foo") from your application. This will create the 
+
+# /zedek/engines/foo folder 
 # /zedek/engines/foo/model.php and the 
 # /zedek/engines/foo/view folder.
 
