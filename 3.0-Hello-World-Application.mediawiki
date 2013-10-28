@@ -11,7 +11,7 @@ the MVC is made literal within the engine folder.
 #within the model file enter the following code
 
   <?php
-    namespace __\zf__; //should read "namespace __zf__"
+    namespace __\zf__; //type this line without the backslash
     class CModel extends ZModel{
       function bar(){
         echo "Hello World";
