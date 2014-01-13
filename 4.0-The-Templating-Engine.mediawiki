@@ -1,4 +1,4 @@
-Zedek framework 2.0 templating has been abstracted from the the controler as in the previous version and is now now in a class ZView in the /core/view.php.
+Zedek framework 2.1 templating has been abstracted from the the controler as in the previous version and is now now in a class ZView in the /core/view.php.
 
 ===URL Mapping and Templating - the View ===
 
@@ -52,7 +52,7 @@ this will create a blank page.
 
 within the function bar() enter the folowing code:
 
-  $this->template()->render();
+  $this->render();
 
 the CModel::template() returns a ZView object. this can take 2 arguments that can be entered in any order, may be entered singly or left as default.
 
@@ -62,20 +62,11 @@ the code should look like this now:
   <?php
     CModel extends ZModel {
       function method bar(){
-        $this->template()->render();
+        $this->render();
       }
     }
   ?>
 
-when we return to the browser we still get a blank page till we echo the rendered view
-
-  <?php
-    CModel extends ZModel {
-      function method bar(){
-        echo $this->template()->render();
-      }
-    }
-  ?>
 
 ===Create the view file and render ===
 
@@ -88,10 +79,10 @@ next we pass an array into the ZView object:
   <?php
     CModel extends ZModel {
       $array = array(
-        'application'=>"Zedek Framework 2.0", 
+        'application'=>"Zedek Framework 2.1", 
       );
       function method bar(){
-        echo $this->template($array)->render();
+        $this->render($array);
       }
     }
   ?>
@@ -116,11 +107,11 @@ the result may then be captured in array which will be called $students (or what
     CModel extends ZModel {
       $students = .... //however we pull the array from the database
       $array = array(
-        'application'=>"Zedek Framework 2.0", 
-        'school'=>$students, //the key can have whatever name we choose
+        'application'=>"Zedek Framework 2.1", 
+        'students'=>$students, //the key can have whatever name we choose
       );
       function method bar(){
-        echo $this->template($array)->render();
+        $this->render($array);
       }
     }
   ?>
@@ -132,8 +123,8 @@ In the markup also we may reference row cell values by using corresponding colum
 The example below will make these clearer. Within the bar.html enter the following code:
 
   <ul>
-  {%for student in school: 
-    <li>student.name belongs to class student.class. His teacher is student.teacher</li>
+  {%foreach students as student: 
+    <li>{{student.name}} belongs to class {{student.class}}. His teacher is {{student.teacher}}</li>
   endfor%}
   </ul>
 
@@ -151,7 +142,7 @@ Using the same example above the code would be:
   <?php
     CModel extends ZModel {
       function method bar(){
-        echo $this->template('custom')->render();
+        $this->render('custom');
       }
     }
   ?>
