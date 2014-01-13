@@ -123,7 +123,7 @@ In the markup also we may reference row cell values by using corresponding colum
 The example below will make these clearer. Within the bar.html enter the following code:
 
   <ul>
-  {%foreach students as student : 
+  {%foreach students as student: 
     <li>{{student.name}} belongs to class {{student.class}}. His teacher is {{student.teacher}}</li>
   endfor%}
   </ul>
