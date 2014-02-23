@@ -3,17 +3,17 @@ Zedek framework 2.1 templating has been abstracted from the the controler as in 
 ===URL Mapping and Templating - the View ===
 
 Zedek url maps to controller, method and arguments as shown below:
-http://mywebsite.com/class/method/arguments
+http://mywebsite.com/controller/method/arguments
 
 The engines/ folder contains all the mapping directories such that for the example above the class name is used to create a folder in the engines folder:
 
-  /zedek/engines/class
+  /zedek/engines/controller
 
-This contains a model.php file which has a single class in it named CModel which in turn extends the abstract class ZModel within the /core/model.php file. the methods of this class are mapped to the url.
+This contains a controller.php file which has a class in it named CController which in turn extends the abstract class ZController within the /core/controller.php file. the methods of this class are mapped to the url.
 
-within the controller folder is a view folder which housed html files:
+within the controller folder is a view folder which houses browser accessible files:
 
-  /zedek/engines/class/view/
+  /zedek/engines/controller/view/
 
 The files within the view folder are rendered to the browser.
 
@@ -29,16 +29,16 @@ Create a folder within the /zedek/core/engines/
 
 within the folder create a file:
 
- /zedek/engines/foo/model.php 
+ /zedek/engines/foo/controller.php 
 
 and a folder:
 
   /zedek/engines/foo/view/
 
-within the model.php enter the following code:
+within the controller.php enter the following code:
 
   <?php
-    CModel extends ZModel {
+    CController extends ZController {
       function method bar(){
       }
     }
@@ -46,7 +46,7 @@ within the model.php enter the following code:
 
 this will create a blank page.
 
-* this may be done automatically by calling ZModel::create("appName"). To do so ensure the /zedek/engines folder is writable.
+* this may be done automatically by calling CController::create("appName"). To do so ensure the /zedek/engines folder is writable.
 
 ===Create a template and render ===
 
@@ -54,13 +54,13 @@ within the function bar() enter the folowing code:
 
   $this->render();
 
-the CModel::template() returns a ZView object. this can take 2 arguments that can be entered in any order, may be entered singly or left as default.
+the CController::render() method returns a ZView object. this can take 2 arguments that can be entered in any order, may be entered singly or left as default.
 
 In the default state ie ZView with no arguments attempts to find a view file within the view folder that matches the method (bar.html). If it doesn't find this it attempts to find an index.html, where this fails it returns a page not found message.
 
 the code should look like this now:
   <?php
-    CModel extends ZModel {
+    CController extends ZController {
       function method bar(){
         $this->render();
       }
@@ -77,12 +77,12 @@ Next we create a bar.html file in the view folder:
 next we pass an array into the ZView object:
 
   <?php
-    CModel extends ZModel {
-      $array = array(
-        'application'=>"Zedek Framework 2.1", 
-      );
-      function method bar(){
-        $this->render($array);
+    CController extends ZController {
+      function bar(){
+        $array = array(
+          'application'=>"My New app", 
+        ); 
+       $this->render($array);
       }
     }
   ?>
@@ -91,32 +91,32 @@ with this we can enter some template variables into the bar.html file
 
  <h1>{{application}}</h1>
 
-and when we view the url once more in the browser we should see: Zedek Framework 2.0 in h1 formatting
+and when we view the url once more in the browser we should see: My New app in h1 formatting
 
 ===Rendering loops ===
 
-The loop rendering engine was designed with database read arrays in mind,these are usually multi dimensional arrays with keys in the lowest level. Lets illustrate this.
+The loop rendering engine was designed with database read arrays in mind, these are usually multi dimensional arrays with keys in the lowest level. Lets illustrate this.
 
-If we have a database table with student entries fro a school with columns - id, name, parent, class, teacher we may pull all required entries out with a query such as:
+If we have a database table with student entries for a school with columns - id, name, parent, class, teacher we may pull all required entries out with a query such as:
 
   SELECT * FROM students;
 
 the result may then be captured in array which will be called $students (or what ever variable name). Next we pass that array into our templating array:
 
   <?php
-    CModel extends ZModel {
+    CController extends ZController {
       $students = .... //however we pull the array from the database
       $array = array(
-        'application'=>"Zedek Framework 2.1", 
+        'application'=>"My New app", 
         'students'=>$students, //the key can have whatever name we choose
       );
-      function method bar(){
+      function bar(){
         $this->render($array);
       }
     }
   ?>
 
-In the view file we would then enter code which loops with syntax {%for item in list : <markup /> endfor%}. Note that item may be arbitrary but the list has to correspond to the key assigned to the array we are looping through. 
+In the view file we would then enter code which loops with syntax {%foreach items as item: <markup /> %}. Note that item may be arbitrary but the list has to correspond to the key assigned to the array we are looping through. 
 
 In the markup also we may reference row cell values by using corresponding column names such as item.column_name.
 
@@ -140,8 +140,8 @@ The template rendering does not always have to map to the method name. For examp
 Using the same example above the code would be:
 
   <?php
-    CModel extends ZModel {
-      function method bar(){
+    CController extends ZController {
+      function bar(){
         $this->render('custom');
       }
     }
@@ -153,4 +153,28 @@ for this to work right you have to create the corresponding custom view to be re
 
 When this is done the custom.html will take precedence over the bar.html file when accessing the url from the browser.
 
-* class here refers to pseudo class as all classes are actually CModel
+===Displaying unformatted HTML===
+The render function ensures that the theme information is returned to the screen, and this is mainly the header and footer files in the theme along with css and javascript. One may decide to return markup without these as in the case where there is a need to create a unique home or landing page. In this case you may use the method display() as shown below:
+
+  <?php
+    CController extends ZController {
+      function bar(){
+        $this->display();
+      }
+    }
+  ?>
+
+The display function otherwise works the same way as the render() function except for the theme information being sent along.
+
+===Displaying markup with embeded PHP===
+I am not sure why you would want to do this, but I can bet the one or two special reasons for this will pop up at some point. To achieve this create a php file in the view folder and to render this use the code below:
+
+  <?php
+    CController extends ZController {
+      function bar(){
+        $this->dynamic('custom_name_without_extension');
+      }
+    }
+  ?>
+
+and it will return any printed values from the PHP file.
