@@ -1,8 +1,8 @@
-The themes are located in the /zedek/themes folder and contain 4 files:
+The themes are located in the /zedek/themes folder and contain 2 files and 2 folders:
 #header.html
 #footer.html
-#style.css
-#script.js
+#styles/
+#scripts/
 
 The theme may be selected by setting within the config file /zedek/config/config.json
 
@@ -16,14 +16,14 @@ this would then require that a new theme folder with the name new_theme is creat
 Templating applies to the theme, thus allowing for place holders within the header and footer files.
 
 ====Linking style and script====
+css files placed in the styles folder will be automatically read into the theme, similarly js files in the scripts folder will be attached to the header.
 
-Within the header you may enter the style within style tags
-
-    <style type=text/css>{{style}}</style>
-
-similarly the script file for jQuery and the custom script:
-
+Within the header you may call some of the included scripts in Zedek
+    <script>{{modernizr}}</script>
     <script>{{jQuery2}}</script>
-    <script>{{script}}</script>
+    <script>{{AngularJS}}</script>
+    <script>{{jQueryUI}}</script>
+    <script>{{jQueryNivo}}</script>
+    <script>{{niceEdit}}</script>
 
-Currently Zedek includes JQuery1.0 branch, jQuery2.0 branch, jQueryUI, jQueryNivo (for Nivo Slider effects) and nEdit.
+These are included to save you the trouble of having to download the files. Where there are update you seek to exploit, you may download them and overwrite the current files in /path/to/zedek/libs/js/
