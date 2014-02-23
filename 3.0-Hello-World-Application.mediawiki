@@ -1,18 +1,18 @@
-Now that you have successfully installed Zedek 2.1 your first application. But first lets explain how it works.
+Now that you have successfully installed Zedek 2.3 its time to build your first application. But first lets explain how it works.
 
 Zedek 2.0 is built to map urls to controllers and methods in a style:
-http://mysite.com/class/method/arguments
+http://mysite.com/class/method/arguments or where the installation is in a subfolder http://mysite.com/subfolder/class/method/arguments
 (this mapping is handled primarily by a class named URLMaper)
 
 the MVC is made literal within the engine folder. 
 
 #To create a new app called foo create a folder with the name foo within the engines folder.
-#within this create a file and name it "model.php".
-#within the model file enter the following code
+#within this create a file and name it "controller.php".
+#within the controller file enter the following code
 
   <?php
     namespace __\zf__; //type this line without the backslash
-    class CModel extends ZModel{
+    class CController extends ZController{
       function bar(){
         echo "Hello World";
       }
@@ -23,10 +23,10 @@ the MVC is made literal within the engine folder.
 
 and you should see your hello world message!
 
-The creation of the model file has also been automated. To use this feature ensure that the /zedek/engines/ folder is writable. run the static method ZModel::create("foo") from your application. This will create the 
+The creation of the model file has also been automated. To use this feature ensure that the /zedek/engines/ folder is writable. run the static method CController::create("foo") from your application. This will create the 
 
 # /zedek/engines/foo folder 
-# /zedek/engines/foo/model.php and the 
+# /zedek/engines/foo/controller.php and the 
 # /zedek/engines/foo/view folder.
 
-* this script will create 2 classes in your model file, 1 for CModel and the other as a simpletest (PHP Unit testing) class. Simple test is discusses later.
+* this script will create 2 classes in your model file, 1 for CController and the other as a simpletest (PHP Unit testing) class. Simple test is discusses later.
