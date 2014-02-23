@@ -166,7 +166,7 @@ The render function ensures that the theme information is returned to the screen
 
 The display function otherwise works the same way as the render() function except for the theme information being sent along.
 
-===Displaying markup with embeded PHP===
+===Displaying markup with embedded PHP===
 I am not sure why you would want to do this, but I can bet the one or two special reasons for this will pop up at some point. To achieve this create a php file in the view folder and to render this use the code below:
 
   <?php
@@ -177,4 +177,4 @@ I am not sure why you would want to do this, but I can bet the one or two specia
     }
   ?>
 
-and it will return any printed values from the PHP file.
+and it will return any printed values from the PHP file. This feature was included from version 2.3
