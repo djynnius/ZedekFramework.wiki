@@ -18,7 +18,7 @@ You will find sample files for the above within /zedek/public. This affords you 
 
   RewriteCond %{REQUEST_URI} !/images/.*$
 
-for an images file etc. 
+for an images folder etc. These should come before the RewriteRule.
 
 
 ==== router.php contents ====
